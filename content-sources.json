@@ -1,0 +1,376 @@
+{
+  "retrieved": "2026-10-04",
+  "repository_base": "060f9f4",
+  "articles": [
+    {
+      "title": "Why Zürich",
+      "date": "May 7, 2026",
+      "excerpt": "Opening microagi's Global Robotics Research HQ on Bahnhofstrasse, and why this city is the right home for the heart of embodied AGI.",
+      "author": "microagi leadership",
+      "category": "Announcement",
+      "slug": "why-zurich",
+      "collection": "microagi",
+      "source": "https://www.microagi.ai/articles/why-zurich",
+      "cover": "../../assets/articles/microagi/articles/why-zurich-office.png",
+      "cover_alt": "microagi’s Zürich research headquarters",
+      "words": 1251,
+      "iso_date": "2026-05-07",
+      "reading_minutes": 6
+    },
+    {
+      "title": "Introducing Atlas",
+      "date": "July 7, 2026",
+      "excerpt": "The number of robots doing real work in production today is somewhere in the low hundreds. Worldwide. Atlas is our product for closing that gap.",
+      "author": "microagi team",
+      "category": "Announcement",
+      "slug": "introducing-atlas",
+      "collection": "microagi",
+      "source": "https://www.microagi.ai/articles/introducing-atlas",
+      "cover": "../../assets/articles/microagi/articles/introducing-atlas-workflow.png",
+      "cover_alt": "The Atlas deployment workflow",
+      "words": 830,
+      "iso_date": "2026-07-07",
+      "reading_minutes": 4
+    },
+    {
+      "title": "microagi raises $55 million seed round to power Europe’s robotic reindustrialisation",
+      "date": "July 16, 2026",
+      "excerpt": "Its platform, Atlas, is the data and deployment layer that helps industrial companies put robots to work faster, more safely and more accurately.",
+      "author": "microagi team",
+      "category": "Announcement",
+      "slug": "seed",
+      "collection": "microagi",
+      "source": "https://www.microagi.ai/articles/seed",
+      "cover": "../../assets/articles/microagi/articles/microagi-seed-round-team.jpg",
+      "cover_alt": "The microagi team",
+      "words": 995,
+      "iso_date": "2026-07-16",
+      "reading_minutes": 5
+    },
+    {
+      "title": "microagi is bringing Atlas to the UK to help manufacturers deploy robots faster, more safely and at greater scale",
+      "date": "August 17, 2026",
+      "excerpt": "The UK becomes microagi's first priority market outside Germany, with a new London office opened just weeks after closing the largest seed round in German history.",
+      "author": "microagi team",
+      "category": "Announcement",
+      "slug": "atlas-uk",
+      "collection": "microagi",
+      "source": "https://www.microagi.ai/articles/atlas-uk",
+      "cover": "../../assets/articles/microagi/summit/technical-discussion.webp",
+      "cover_alt": "A technical discussion at microagi’s UK robotics roundtable",
+      "words": 756,
+      "iso_date": "2026-08-17",
+      "reading_minutes": 3
+    },
+    {
+      "title": "Animesh Garg joins microagi as Chief Research Officer",
+      "date": "September 29, 2026",
+      "excerpt": "The Georgia Tech professor and former NVIDIA and Apptronik researcher is bringing his team to microagi, to build post-training together. His bet: robotics is now a data problem, and that is where it gets solved.",
+      "author": "microagi team",
+      "category": "Announcement",
+      "slug": "animesh-garg-chief-research-officer",
+      "collection": "microagi",
+      "source": "https://www.microagi.ai/articles/animesh-garg-chief-research-officer",
+      "cover": "../../assets/articles/microagi/articles/animesh-garg-data-cable.jpg",
+      "cover_alt": "An orange data cable connected to a robot",
+      "words": 1279,
+      "iso_date": "2026-09-29",
+      "reading_minutes": 6
+    },
+    {
+      "title": "microSLAM: Turning plain monocular RGB videos into interactive RL environments",
+      "date": "September 10, 2026",
+      "excerpt": "State-of-the-art monocular SLAM from human egocentric video, built by our computer vision team in Zürich.",
+      "author": "microagi research",
+      "category": "Research",
+      "slug": "microslam",
+      "collection": "microagi",
+      "source": "https://www.microagi.ai/articles/microslam",
+      "cover": "../../assets/articles/microagi/articles/microslam-banner-background.png",
+      "cover_alt": "microSLAM research cover",
+      "hero_logo": "../../assets/articles/microagi/articles/microslam-logo.svg",
+      "updated": "2026-10-02",
+      "words": 979,
+      "iso_date": "2026-09-10",
+      "reading_minutes": 4
+    },
+    {
+      "slug": "robotics-needs-a-new-kind-of-neural-network",
+      "title": "Robotics Needs a New Kind of Neural Network",
+      "date": "March 15, 2026",
+      "author": "microagi Research · shared by Bercan Kilic",
+      "category": "Research",
+      "collection": "personal",
+      "source": "https://x.com/bercankilic/status/2033224756812791917",
+      "cover": "../../assets/articles/x/HDd3FGPaUAArqZC.webp",
+      "cover_alt": "Robotics Needs a New Kind of Neural Network — original article cover",
+      "excerpt": "Sparse circuit assembly, continual learning, and the path to compute-efficient embodied intelligence.",
+      "words": 3714,
+      "iso_date": "2026-03-15",
+      "reading_minutes": 17
+    },
+    {
+      "slug": "the-vector-theory-of-organizations",
+      "title": "The Vector Theory of Organizations",
+      "date": "April 27, 2026",
+      "author": "Bercan Kilic and microagi leadership",
+      "category": "Leadership",
+      "collection": "personal",
+      "source": "https://x.com/bercankilic/status/2048791448045457905",
+      "cover": "../../assets/articles/x/HG6uWiDboAAXOtk.webp",
+      "cover_alt": "The Vector Theory of Organizations — original article cover",
+      "excerpt": "Why large companies fail, and how to avoid it.",
+      "words": 1616,
+      "iso_date": "2026-04-27",
+      "reading_minutes": 7
+    }
+  ],
+  "assets": [
+    {
+      "source": "https://www.microagi.ai/articles/why-zurich-office.png",
+      "file": "assets/articles/microagi/articles/why-zurich-office.png",
+      "bytes": 485327,
+      "sha256": "342fb3e2661c6780709328979b858db869a756b479e2504079c847995f91e46c"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/introducing-atlas-workflow.png",
+      "file": "assets/articles/microagi/articles/introducing-atlas-workflow.png",
+      "bytes": 1013538,
+      "sha256": "9076a418ff581f4b8e19825e479d3932ea451623d5e8cbfae3db09dc5712aa7d"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microagi-seed-round-team.jpg",
+      "file": "assets/articles/microagi/articles/microagi-seed-round-team.jpg",
+      "bytes": 982677,
+      "sha256": "8893ba28cec25eb95acee0d98017a03ab2e7fd78d6531b1d7fbfb4d26029197c"
+    },
+    {
+      "source": "https://www.microagi.ai/summit/technical-discussion.webp",
+      "file": "assets/articles/microagi/summit/technical-discussion.webp",
+      "bytes": 118472,
+      "sha256": "6ed1877c3545c985982f1515ea891e70c2f0a69a6d44acfa83ec2c593f6cb59e"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/animesh-garg-data-cable.jpg",
+      "file": "assets/articles/microagi/articles/animesh-garg-data-cable.jpg",
+      "bytes": 53109,
+      "sha256": "4cde63c2412fd3854a99ff051080860278c225e9c0cb6decb7f702ce0764fd15"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam-banner-background.png",
+      "file": "assets/articles/microagi/articles/microslam-banner-background.png",
+      "bytes": 766733,
+      "sha256": "0123ca2548a5e2e5fc2422585d3e54e08114755fbb5960c3b5b89a5cf63e6df7"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam-logo.svg",
+      "file": "assets/articles/microagi/articles/microslam-logo.svg",
+      "bytes": 6865,
+      "sha256": "b88e4b1d767466842872cb1b53444f0a3ef8035f9b3ddfe57cf302d5b50e6833"
+    },
+    {
+      "source": "https://pbs.twimg.com/media/HDd3FGPaUAArqZC?format=webp&name=large",
+      "file": "assets/articles/x/HDd3FGPaUAArqZC.webp",
+      "bytes": 24278,
+      "sha256": "b128e437cb6a75e0b30ced260420985ab9001cf16d6898517edefb1d3b3fa2a2"
+    },
+    {
+      "source": "https://pbs.twimg.com/media/HG6uWiDboAAXOtk?format=webp&name=large",
+      "file": "assets/articles/x/HG6uWiDboAAXOtk.webp",
+      "bytes": 45882,
+      "sha256": "13a9d994b04fd992f8141d29a43a9ca3bfde02a7472b3c7b68465f88295ea854"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/why-zurich-skyline.jpg",
+      "file": "assets/articles/microagi/articles/why-zurich-skyline.jpg",
+      "bytes": 138224,
+      "sha256": "c11b243ee7e1d7682af7e8328cae02a4dd4801580ff905225e78afe2acbb2a54"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/why-zurich-historical-map.jpg",
+      "file": "assets/articles/microagi/articles/why-zurich-historical-map.jpg",
+      "bytes": 792227,
+      "sha256": "188a9d1490d8433c9fe5b5c4f0b4dce9c23c2f7999999b8322e4d4071ede6414"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/animesh-garg-window.jpg",
+      "file": "assets/articles/microagi/articles/animesh-garg-window.jpg",
+      "bytes": 131703,
+      "sha256": "b61ae086d7e22fbebf3654c4d1e8f637230c8f2e67d1424ea8677076203a58f1"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/manual-cutting-iron.mp4",
+      "file": "assets/articles/microagi/articles/microslam/manual-cutting-iron.mp4",
+      "bytes": 3139532,
+      "sha256": "05a3157c708d292dc0897542346464d0806572480d992fb954b75cbf17e82aac"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/manual-cutting-iron-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/manual-cutting-iron-poster.jpg",
+      "bytes": 111954,
+      "sha256": "2c7a4e8b44204536b7ab8e9edd060f0d8494df5b443724811e50e791ae3e2d32"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/manual-drilling.mp4",
+      "file": "assets/articles/microagi/articles/microslam/manual-drilling.mp4",
+      "bytes": 2712933,
+      "sha256": "bdf4e7fe85f0da2bfe4b13873d5f7cc67de383a124bcd91b1c15ab5a2f98a891"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/manual-drilling-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/manual-drilling-poster.jpg",
+      "bytes": 89764,
+      "sha256": "6137c6ebd5250ad5a7bfcebc790ea50bb3948716d8f1a60e45402e6bb02eeef5"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/slam-chart.png",
+      "file": "assets/articles/microagi/articles/microslam/slam-chart.png",
+      "bytes": 1085405,
+      "sha256": "e8e1c92afb274b51a7b2a0518b4c80e461a36b9836d3f22428885519a0060398"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-sanding.mp4",
+      "file": "assets/articles/microagi/articles/microslam/robot-sanding.mp4",
+      "bytes": 4009100,
+      "sha256": "a1da34d48496edc40fac6567661dbf972554cbf1e313edd5a788bcec777a0a61"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-sanding-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/robot-sanding-poster.jpg",
+      "bytes": 70113,
+      "sha256": "7486d7565c0bf1fd2530353f2a3c89195e6cf11160b69ed4a336dc1fcf0ee1b6"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-sanding-map.mp4",
+      "file": "assets/articles/microagi/articles/microslam/robot-sanding-map.mp4",
+      "bytes": 2250218,
+      "sha256": "53b1f2cb69078363edfb513ca9b57a8d5d486ed3b614721546e7f22de6fccf2f"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-sanding-map-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/robot-sanding-map-poster.jpg",
+      "bytes": 41285,
+      "sha256": "2ca9f8360836880c46f2c17e9b7b618da3c533634842cb259ed4bb8d90ccd004"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-vacuum.mp4",
+      "file": "assets/articles/microagi/articles/microslam/robot-vacuum.mp4",
+      "bytes": 1211274,
+      "sha256": "6933f0386149104df03a1f8e645e99114d752bff38600a890df10f9ab96ecfd7"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-vacuum-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/robot-vacuum-poster.jpg",
+      "bytes": 50393,
+      "sha256": "e9c02b98da88f8211605c87e6134665afa6ef63f380044475175048d8a4252b6"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-vacuum-map.mp4",
+      "file": "assets/articles/microagi/articles/microslam/robot-vacuum-map.mp4",
+      "bytes": 1495852,
+      "sha256": "70a6c83a636dfdf082b859e98b66038cf3ddc1e111992c9120cafcfa9554d365"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/robot-vacuum-map-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/robot-vacuum-map-poster.jpg",
+      "bytes": 42752,
+      "sha256": "21f472e8f1807ddc04edd6e44eb973210508c78e0e8afea188dfd39bd0e25a27"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/kitchen-microslam.mp4",
+      "file": "assets/articles/microagi/articles/microslam/kitchen-microslam.mp4",
+      "bytes": 2265093,
+      "sha256": "1e86704944ad9035b95438e362775f0c0ee93c2bb83003bdc4a99c878268805e"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/kitchen-microslam-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/kitchen-microslam-poster.jpg",
+      "bytes": 34537,
+      "sha256": "0c4d81bb74d4df91910fef720b99c0db6d0466b00aa224ad6e1536ea53c0c643"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/kitchen-orbslam3.mp4",
+      "file": "assets/articles/microagi/articles/microslam/kitchen-orbslam3.mp4",
+      "bytes": 3406348,
+      "sha256": "ebc9ddfe65a25fa470dda53b3ccf4b84501ecc07bdd91609aeb976789b6ea10b"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/kitchen-orbslam3-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/kitchen-orbslam3-poster.jpg",
+      "bytes": 33566,
+      "sha256": "554231bab4978920221d5d73413416b5e6d27087b54280f94c205cf98cedb52f"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/car-input.mp4",
+      "file": "assets/articles/microagi/articles/microslam/car-input.mp4",
+      "bytes": 967827,
+      "sha256": "9320896f6d8523ea9925d28dd9c3bf972015a535303f34a6da4f4b12712bf11f"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/car-input-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/car-input-poster.jpg",
+      "bytes": 46538,
+      "sha256": "b01f608d928a00d615fd956ef8df34d9fd1fdaedd927ed40903757201f396368"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/car-microslam.mp4",
+      "file": "assets/articles/microagi/articles/microslam/car-microslam.mp4",
+      "bytes": 2200488,
+      "sha256": "0c148de201b9ccaecefacdb6cf9ba3100f95cf949e0f4e16856aaa7625beccff"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/car-microslam-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/car-microslam-poster.jpg",
+      "bytes": 76706,
+      "sha256": "806c2899adff9e3c16ea7b79113ff008d1a6c5d408411350f7f847955059acfd"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/sales-microslam.mp4",
+      "file": "assets/articles/microagi/articles/microslam/sales-microslam.mp4",
+      "bytes": 2832765,
+      "sha256": "ab6b35427df2f7b63e1fc4d6354b337636bebb7ff21ea936b17f57a400153b21"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/sales-microslam-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/sales-microslam-poster.jpg",
+      "bytes": 35815,
+      "sha256": "5bf301edd05db0d988ce7e1868b1ad92f64d40955017c20dcca3828bd0c8c85a"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/sales-orbslam3.mp4",
+      "file": "assets/articles/microagi/articles/microslam/sales-orbslam3.mp4",
+      "bytes": 1921610,
+      "sha256": "3fa3681f00097494c42a63d90408e7266f040ed28c26d46dd5e878c82872238c"
+    },
+    {
+      "source": "https://www.microagi.ai/articles/microslam/sales-orbslam3-poster.jpg",
+      "file": "assets/articles/microagi/articles/microslam/sales-orbslam3-poster.jpg",
+      "bytes": 71566,
+      "sha256": "cf35d7e11ab0d97a43d1bddf6cc41fd5cfeb1b02a41083e438dbd42d7eef4bf2"
+    },
+    {
+      "source": "https://pbs.twimg.com/media/HG6z5A8a8AAwY9p.jpg",
+      "file": "assets/articles/x/HG6z5A8a8AAwY9p.jpg",
+      "bytes": 46354,
+      "sha256": "6313e4885f0f43c0b4fbe850364f3c6fb2defcc9967a2e9ce7b2ecbacab61095"
+    },
+    {
+      "source": "https://pbs.twimg.com/media/HG60kHdaYAAdW4J.jpg",
+      "file": "assets/articles/x/HG60kHdaYAAdW4J.jpg",
+      "bytes": 42678,
+      "sha256": "0f7029f16fbc4bf8c4016a7afb7a814c4823f35051a603926f7cda347702b766"
+    },
+    {
+      "source": "https://pbs.twimg.com/media/HG6_r_TbcAAU3Q0.jpg",
+      "file": "assets/articles/x/HG6_r_TbcAAU3Q0.jpg",
+      "bytes": 32206,
+      "sha256": "13984104467c5d1cddd5754846b81b3c8a8fb11df54cc11f83e416a71d7a14e4"
+    },
+    {
+      "source": "https://pbs.twimg.com/media/HG6_8_ebQAAaE-i.png",
+      "file": "assets/articles/x/HG6_8_ebQAAaE-i.png",
+      "bytes": 93708,
+      "sha256": "2599a36d3dcd41793b1f161f986b2b3efa8d3b3a5f9f87dd4cc7b26d17f9e6cc"
+    }
+  ]
+}

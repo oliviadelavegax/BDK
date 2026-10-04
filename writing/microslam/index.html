@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#070806" name="theme-color"/>
+<title>microSLAM: Turning plain monocular RGB videos into interactive RL environments — Bercan Kilic</title><meta content="State-of-the-art monocular SLAM from human egocentric video, built by our computer vision team in Zürich." name="description"/>
+<link href="https://www.microagi.ai/articles/microslam" rel="canonical"/><meta content="article" property="og:type"/><meta content="microSLAM: Turning plain monocular RGB videos into interactive RL environments" property="og:title"/><meta content="State-of-the-art monocular SLAM from human egocentric video, built by our computer vision team in Zürich." property="og:description"/><meta content="https://bercankilic.com/assets/articles/microagi/articles/microslam-banner-background.png" property="og:image"/><meta content="https://bercankilic.com/writing/microslam/" property="og:url"/><meta content="summary_large_image" name="twitter:card"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23070806'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='600' fill='%23dddcd4'%3EBDK%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/><link as="font" crossorigin="" href="../../assets/ibm-plex-mono-light.ttf" rel="preload" type="font/ttf"/><link href="../../styles.css" rel="stylesheet"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "microSLAM: Turning plain monocular RGB videos into interactive RL environments", "datePublished": "2026-09-10", "dateModified": "2026-10-02", "isBasedOn": "https://www.microagi.ai/articles/microslam", "author": {"@type": "Organization", "name": "microagi research"}, "image": "https://bercankilic.com/assets/articles/microagi/articles/microslam-banner-background.png"}</script><script defer="" src="../../article.js"></script></head>
+<body class="detail article-page"><a class="skip" href="#content">Skip to content</a><div class="site"><header class="masthead"><a class="name" href="../../index.html">Bercan Kilic</a><nav aria-label="Main" class="navigation"><a href="../../index.html#writing">Writing</a></nav></header>
+<main class="detail-content" id="content"><article><header class="article-heading"><a class="eyebrow collection-link" href="../../index.html#microagi">microagi · Research</a><h1>microSLAM: Turning plain monocular RGB videos into interactive RL environments</h1><div class="article-meta"><span>microagi research</span><span><time datetime="2026-09-10">September 10, 2026</time> · 4 min read</span><span>Updated <time datetime="2026-10-02">October 2, 2026</time></span></div><p class="source-note">Originally published on <a href="https://www.microagi.ai/articles/microslam">microagi ↗</a></p></header>
+<figure class="article-hero"><img alt="microSLAM research cover" decoding="async" src="../../assets/articles/microagi/articles/microslam-banner-background.png"/><img alt="microSLAM" class="hero-logo" src="../../assets/articles/microagi/articles/microslam-logo.svg"/></figure><details class="article-contents"><summary>In this article</summary><ol><li><a href="#article-platform-title">The models will be ready for everyone at the same time. The data won’t.</a></li><li><a href="#announcing-microslam">Announcing microSLAM</a></li><li><a href="#lamaria-benchmark-update">A note on the LaMAria benchmark</a></li><li><a href="#interactive-environments">From plain video to interactive RL environments</a></li><li><a href="#why-existing-slam">Why existing SLAM systems didn't meet our requirements for real robotic deployments</a></li><li><a href="#how-we-designed-microslam">How we designed microSLAM</a></li></ol></details><div class="article-body">
+<p><a href="#lamaria-benchmark-update">Updated October 2, 2026: a note on the LaMAria benchmark.</a></p>
+<p class="lede">The goal of microagi is to deploy billions of robots worldwide.</p>
+<p>Western industry is losing its competitiveness. It is held back by a critical shortage of workers for millions of monotonous and dangerous manual jobs, the jobs that form the backbone of our real economy.</p>
+<div class="article-figure">
+<div class="article-figure-pair stack-mobile" data-sync="">
+<figure>
+<video aria-label="Cutting iron with an angle grinder, filmed from the worker's point of view." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/manual-cutting-iron-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/manual-cutting-iron.mp4">Your browser cannot play this video.</video>
+<figcaption>Cutting iron</figcaption>
+</figure>
+<figure>
+<video aria-label="Drilling, filmed from the worker's point of view." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/manual-drilling-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/manual-drilling.mp4">Your browser cannot play this video.</video>
+<figcaption>Drilling</figcaption>
+</figure>
+</div>
+</div>
+<p>At microagi, we are bringing the value of foundation models to the physical world by building the robotics data and deployment infrastructure, right here in the heart of Europe.</p>
+<p><a href="https://joinshift.com/" rel="noopener noreferrer" target="_blank">Shift</a> records how physical work is performed and turns it into training-ready data without teleoperation or interruption to ongoing operations. <a href="https://www.microagi.ai/atlas">Atlas</a> uses that data to train models for specific tasks and carries the right robotic system through deployment and reliable production operation. Together, they create a continuous path from human expertise to deployed robots, and from every deployment back into better data and models.</p>
+<section aria-labelledby="article-platform-title" class="article-platform">
+<div class="article-platform-kicker">The deployment advantage</div>
+<h2 id="article-platform-title">The models will be ready for everyone at the same time. The data won’t.</h2>
+<div class="article-platform-timeline">
+<div class="article-platform-row">
+<div class="article-platform-label">With us</div>
+<div class="article-platform-track-wrap">
+<span aria-hidden="true" class="article-platform-head"></span>
+<ol aria-label="Deployment with microagi" class="article-platform-track">
+<li><span>01</span><strong>Project scoping</strong></li>
+<li><span>02</span><strong>Data capturing</strong></li>
+<li><span>03</span><strong>Model training</strong></li>
+<li><span>04</span><strong>Deployment and operations</strong></li>
+<li><span>05</span><strong>Competition outpaced</strong></li>
+</ol>
+</div>
+</div>
+<div class="article-platform-row article-platform-row-without">
+<div class="article-platform-label">Without us</div>
+<div class="article-platform-track-wrap">
+<span aria-hidden="true" class="article-platform-head"></span>
+<ol aria-label="Deployment without microagi" class="article-platform-track">
+<li class="is-muted"><span>01</span><strong>No data collected</strong></li>
+<li class="is-muted"><span>02</span><strong>No data collected</strong></li>
+<li class="is-muted"><span>03</span><strong>Problem realized</strong></li>
+<li><span>04</span><strong>Starting from scratch</strong></li>
+<li><span>05</span><strong>Outpaced by competition</strong></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<figure class="article-film">
+<div class="article-film-frame">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/URbCAucO6oI?start=11&amp;rel=0" title="microSLAM research film"></iframe>
+</div>
+<figcaption>
+<a href="https://www.youtube.com/watch?v=URbCAucO6oI&amp;t=11s" rel="noopener noreferrer" target="_blank">microSLAM announcement on YouTube <span aria-hidden="true">↗</span></a>
+</figcaption>
+</figure>
+<h2 id="announcing-microslam">Announcing microSLAM</h2>
+<p>Today we are announcing microSLAM, the new state of the art in monocular SLAM from human egocentric video, built by our Zürich-based computer vision team in collaboration with the <a href="https://cvg.ethz.ch/" rel="noopener noreferrer" target="_blank">Computer Vision and Geometry Group at ETH Zürich</a>.</p>
+<p>microSLAM ranks first among monocular SLAM systems on the <a href="https://www.lamaria.ethz.ch/leaderboard" rel="noopener noreferrer" target="_blank">LaMAria benchmark</a>, using a single RGB camera without stereo cameras or an inertial measurement unit (IMU).</p>
+<div aria-label="microSLAM ranking on the LaMAria benchmark" class="article-benchmark">
+<div>
+<strong>#1</strong>
+<span>Monocular SLAM<br/>on the LaMAria benchmark</span>
+</div>
+<div>
+<strong>1</strong>
+<span>RGB camera<br/>No stereo or IMU</span>
+</div>
+</div>
+<figure class="article-figure article-chart" id="lamaria-leaderboard">
+<a class="article-figure-zoom" href="../../assets/articles/microagi/articles/microslam/slam-chart.png" rel="noopener noreferrer" target="_blank">
+<img alt="Updated LaMAria leaderboard in descending short-sequence score order. Aria's SLAM is first, AnonSLAM second, and microSLAM third. microSLAM is the leading monocular-only method, with scores of 34.2 for short sequences, 18.9 for medium sequences, 9.4 for long sequences, 25.4 for low light, and 3.9 for moving platform." decoding="async" loading="lazy" src="../../assets/articles/microagi/articles/microslam/slam-chart.png"/>
+</a>
+<figcaption>Scores and row order from the <a href="https://lamaria.ethz.ch/leaderboard" rel="noopener noreferrer" target="_blank">updated LaMAria leaderboard</a>, checked October 2, 2026. Rows are ordered by short-sequence score; test entries are omitted. These replace the scores originally published in this article. Select the image to view it at full size.</figcaption>
+</figure>
+<h2 id="lamaria-benchmark-update">A note on the LaMAria benchmark</h2>
+<p class="byline">Update · October 2, 2026</p>
+<p>After publishing microSLAM, we found an issue in LaMAria’s scoring system. We reached out to the LaMAria team and worked through it together. The issue affected the control points used during evaluation: they could move during alignment, making some scores look better than they actually were.</p>
+<p>The LaMAria team <a href="https://github.com/cvg/lamaria/pull/22" rel="noopener noreferrer" target="_blank">fixed the evaluation pipeline</a>, re-evaluated the affected submissions, and updated the leaderboard. Our scores changed, and the original claims about outperforming Aria SLAM on moving-platform and long sequences no longer apply.</p>
+<p><strong>microSLAM remains the best-performing monocular SLAM system on the <a href="https://www.lamaria.ethz.ch/leaderboard" rel="noopener noreferrer" target="_blank">LaMAria leaderboard</a>.</strong> It uses one RGB camera, without stereo or an IMU. That matters to us because monocular capture scales: a worker can record video with a single camera, without carrying a calibrated multi-sensor rig through a factory.</p>
+<p>Benchmarks are only useful when they are correct, and research moves forward when results can be challenged and fixed. We are grateful to the LaMAria team for investigating this with us, correcting the evaluator, and updating the leaderboard.</p>
+<h2 id="interactive-environments">From plain video to interactive RL environments</h2>
+<p>microSLAM turns plain monocular RGB video into fully interactive 3D environments.</p>
+<p>These are so-called reinforcement learning (RL) environments. They teach state-of-the-art behavioral foundation models to understand their surroundings, navigate across factory floors, and become experts at the industrial use cases our clients care about.</p>
+<div class="article-figure article-sequence">
+<div class="article-figure-pair wide-narrow stack-mobile" data-sync="">
+<figure>
+<video aria-label="A robot sanding a board inside a reconstructed workshop." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/robot-sanding-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/robot-sanding.mp4">Your browser cannot play this video.</video>
+<figcaption>RL environment</figcaption>
+</figure>
+<figure>
+<video aria-label="Scene reconstruction by microSLAM of the workshop." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/robot-sanding-map-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/robot-sanding-map.mp4">Your browser cannot play this video.</video>
+<figcaption>Scene reconstruction by microSLAM</figcaption>
+</figure>
+</div>
+<div class="article-figure-pair wide-narrow stack-mobile" data-sync="">
+<figure>
+<video aria-label="A robot vacuuming inside a reconstructed living room." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/robot-vacuum-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/robot-vacuum.mp4">Your browser cannot play this video.</video>
+<figcaption>RL environment</figcaption>
+</figure>
+<figure>
+<video aria-label="Scene reconstruction by microSLAM of the living room." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/robot-vacuum-map-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/robot-vacuum-map.mp4">Your browser cannot play this video.</video>
+<figcaption>Scene reconstruction by microSLAM</figcaption>
+</figure>
+</div>
+</div>
+<h2 id="why-existing-slam">Why existing SLAM systems didn't meet our requirements for real robotic deployments</h2>
+<p>We tried the existing SLAM systems, and they failed for robotics because of three issues.</p>
+<ol class="article-challenges">
+<li><strong>The static-world assumption does not hold.</strong> Egocentric video is full of motion: hands, people, and objects moving through the scene.</li>
+<li><strong>Scale is ambiguous.</strong> A single camera cannot tell the true scale of what it sees.</li>
+<li><strong>Long sequences must stay consistent.</strong> Many productive sequences in robotics span tens of minutes, and potentially hours.</li>
+</ol>
+<p>ORB-SLAM3, one of the most commonly used SLAM systems, suffers from exactly these three issues. When its estimated poses are fused into a dense reconstruction, accumulated inconsistency remains visible as geometric distortion and misalignment.</p>
+<p>For the qualitative comparisons in this article, we keep the camera poses estimated by each SLAM system fixed and fuse the same dense depth source into a truncated signed distance field (TSDF). We back-project each depth map using the corresponding estimated camera pose, accumulate the observations in the TSDF volume, and extract the final mesh. Because the estimated poses are not altered, pose drift and inconsistency remain visible in the resulting reconstruction.</p>
+<div class="article-figure">
+<div class="article-figure-pair stack-mobile" data-sync="">
+<figure>
+<video aria-label="microSLAM reconstruction of a kitchen." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/kitchen-microslam-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/kitchen-microslam.mp4">Your browser cannot play this video.</video>
+<figcaption>microSLAM</figcaption>
+</figure>
+<figure>
+<video aria-label="ORB-SLAM3 reconstruction of the same kitchen." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/kitchen-orbslam3-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/kitchen-orbslam3.mp4">Your browser cannot play this video.</video>
+<figcaption>ORB-SLAM3</figcaption>
+</figure>
+</div>
+</div>
+<h2 id="how-we-designed-microslam">How we designed microSLAM</h2>
+<p>We tackled these challenges in two key ways.</p>
+<ol class="article-methods article-methods-showcase">
+<li>
+<strong>Dynamic-object-aware recognition</strong>
+<span>microSLAM identifies moving objects in the scene and keeps the static-world assumption intact.</span>
+<div class="article-figure article-method-figure">
+<div class="article-figure-pair stack-mobile" data-sync="">
+<figure>
+<video aria-label="Egocentric input video of polishing a car." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/car-input-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/car-input.mp4">Your browser cannot play this video.</video>
+<figcaption>Egocentric RGB video</figcaption>
+</figure>
+<figure>
+<video aria-label="microSLAM 3D reconstruction of the car-polishing scene." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/car-microslam-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/car-microslam.mp4">Your browser cannot play this video.</video>
+<figcaption>Scene reconstruction by microSLAM</figcaption>
+</figure>
+</div>
+</div>
+</li>
+<li>
+<strong>Robust loop closure</strong>
+<span>microSLAM uses rich features from the environment to power one of the most robust loop-closure systems to date.</span>
+<p class="article-method-note">The sales-floor sequence below compares the same scene reconstructed by microSLAM and ORB-SLAM3, making the effect of robust loop closure directly visible.</p>
+<div class="article-figure article-method-figure">
+<div class="article-figure-pair stack-mobile" data-sync="">
+<figure>
+<video aria-label="microSLAM reconstruction of a second interior scene." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/sales-microslam-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/sales-microslam.mp4">Your browser cannot play this video.</video>
+<figcaption>microSLAM</figcaption>
+</figure>
+<figure>
+<video aria-label="ORB-SLAM3 reconstruction of the same interior scene." controls="" loop="" muted="" playsinline="" poster="../../assets/articles/microagi/articles/microslam/sales-orbslam3-poster.jpg" preload="none" src="../../assets/articles/microagi/articles/microslam/sales-orbslam3.mp4">Your browser cannot play this video.</video>
+<figcaption>ORB-SLAM3</figcaption>
+</figure>
+</div>
+</div>
+</li>
+</ol>
+<p>microSLAM is one of the foundational steps bringing us closer to our goal of deploying billions of robots worldwide.</p>
+<p>We will release the microSLAM paper and open-source code in the near future, providing the community with a reproducible foundation to evaluate, extend, and build on this work.</p>
+<aside class="callout article-cta">
+<p class="callout-label">Build with us</p>
+<p><strong>Join us to work on the most important problems of our generation.</strong></p>
+<p><a href="https://www.microagi.ai/careers">See open roles <span aria-hidden="true">→</span></a></p>
+</aside>
+</div><div class="article-end"><a href="https://www.microagi.ai/articles/microslam">Read the original on microagi ↗</a><a class="back-link" href="../../index.html#microagi">Back to microagi writing</a></div></article></main><footer aria-label="Projects" class="footer"><a href="https://www.microagi.ai">microAGI</a><a href="https://www.joinshift.org">Shift</a><a href="../../interstellar/index.html">Interstellar</a></footer></div></body></html>

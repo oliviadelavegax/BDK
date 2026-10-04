@@ -1,0 +1,26 @@
+UPLOAD TO THE EXISTING BDK REPOSITORY
+
+1. Unzip BDK-github-ready.zip.
+2. Open https://github.com/oliviadelavegax/BDK and sign in.
+3. On the main Code page, choose Add file > Upload files.
+4. Open the extracted BDK-website folder. Upload EVERYTHING INSIDE it,
+   retaining its folder structure. Do not upload the ZIP or the outer folder.
+   index.html, styles.css, article.js, CNAME and the folders must sit at the
+   repository root.
+5. On a Mac, Command + Shift + . reveals the hidden .nojekyll file. Include it.
+6. Commit the update to the branch used by GitHub Pages. If you use a review
+   branch, merge it into the publishing branch when ready.
+7. Wait for the Pages deployment in Actions, then refresh bercankilic.com.
+
+This is the complete website, not just its images. All HTML, styling,
+JavaScript, fonts, images and local videos are included. Preserve CNAME;
+no DNS changes or build command are needed.
+
+Include the about folder: it contains only a redirect so an old About link
+will send visitors to the homepage. About does not appear in navigation.
+
+Two YouTube films remain embedded online. Their direct watch links are
+included; all other article imagery and the 12 MP4 clips are local files.
+
+GitHub upload documentation:
+https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
