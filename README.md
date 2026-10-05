@@ -35,7 +35,7 @@ Open `index.html` in a browser, keeping all folders together. Alternatively, ser
 
 1. Unzip the package.
 2. In the existing **oliviadelavegax/BDK** repository, choose **Add file → Upload files**.
-3. Drag the **contents** of `BDK-website` into the repository root. Include `assets`, `writing`, `about`, `interstellar`, and the root files. Do not upload the ZIP or put the outer `BDK-website` folder inside the repository.
+3. Drag the **contents** of `BDK-website` into the repository root. Include `assets`, `writing`, `about`, and the root files. Do not upload the ZIP or put the outer `BDK-website` folder inside the repository.
 4. Save the changes to a branch to review them, or commit to the configured Pages branch to publish them.
 5. Once GitHub Pages finishes publishing, check the home page and the eight article links at `bercankilic.com`.
 
@@ -55,4 +55,4 @@ This package has been prepared locally. It has not been pushed to GitHub or publ
 
 ## Validation
 
-All eight article bodies were checked against their retrieved originals. Local page, asset and section links were checked. The homepage, all eight articles, the upcoming essay and Interstellar were checked at 320, 390, 430, 768 and 1280px widths (55 page/width checks), with no horizontal overflow or failed cover images. Phone layouts use 16px article text, larger tap targets, stacked video comparisons, a compact header, and the full lunar scene below the footer. Expandable contents, the upcoming essay and paired video playback controls were also checked in the browser.
+All eight article bodies were checked against their retrieved originals. Local page, asset and section links were checked. The homepage, all eight articles, the upcoming essay and the placeholder page were checked at 320, 390, 430, 768 and 1280px widths (55 page/width checks), with no horizontal overflow or failed cover images. Phone layouts use 16px article text, larger tap targets, stacked video comparisons, a compact header, and the full lunar scene below the footer. Expandable contents, the upcoming essay and paired video playback controls were also checked in the browser.

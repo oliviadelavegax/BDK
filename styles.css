@@ -166,3 +166,12 @@ summary:focus-visible,button:focus-visible{outline:1px solid var(--accent);outli
 }
 
 .source-note a{white-space:nowrap}
+
+/* Social links on the homepage name */
+h1.name a:hover{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+/* Keep the microagi wordmark lowercase inside uppercased labels */
+.brand-lower{text-transform:none}
+/* Two-link footer: left and right */
+.footer{grid-template-columns:1fr 1fr}
+/* The footer rule already closes the list; avoid a double line under the last article */
+main>.writing-section:last-child>.entry-list>.entry:last-child{border-bottom:0}
