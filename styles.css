@@ -175,3 +175,6 @@ h1.name a:hover{text-decoration:underline;text-underline-offset:.18em;text-decor
 .footer{grid-template-columns:1fr 1fr}
 /* The footer rule already closes the list; avoid a double line under the last article */
 main>.writing-section:last-child>.entry-list>.entry:last-child{border-bottom:0}
+/* Numbered source list at the end of an essay */
+.article-sources{padding-left:28px;font-size:.8125rem;line-height:1.7;color:var(--muted)}
+.article-sources li{margin-block:8px;padding-left:4px}
