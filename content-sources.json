@@ -95,21 +95,6 @@
       "reading_minutes": 4
     },
     {
-      "slug": "robotics-needs-a-new-kind-of-neural-network",
-      "title": "Robotics Needs a New Kind of Neural Network",
-      "date": "March 15, 2026",
-      "author": "microagi Research · shared by Bercan Kilic",
-      "category": "Research",
-      "collection": "personal",
-      "source": "https://x.com/bercankilic/status/2033224756812791917",
-      "cover": "../../assets/articles/x/HDd3FGPaUAArqZC.webp",
-      "cover_alt": "Robotics Needs a New Kind of Neural Network — original article cover",
-      "excerpt": "Sparse circuit assembly, continual learning, and the path to compute-efficient embodied intelligence.",
-      "words": 3714,
-      "iso_date": "2026-03-15",
-      "reading_minutes": 17
-    },
-    {
       "slug": "the-vector-theory-of-organizations",
       "title": "The Vector Theory of Organizations",
       "date": "April 27, 2026",
@@ -167,12 +152,6 @@
       "file": "assets/articles/microagi/articles/microslam-logo.svg",
       "bytes": 6865,
       "sha256": "b88e4b1d767466842872cb1b53444f0a3ef8035f9b3ddfe57cf302d5b50e6833"
-    },
-    {
-      "source": "https://pbs.twimg.com/media/HDd3FGPaUAArqZC?format=webp&name=large",
-      "file": "assets/articles/x/HDd3FGPaUAArqZC.webp",
-      "bytes": 24278,
-      "sha256": "b128e437cb6a75e0b30ced260420985ab9001cf16d6898517edefb1d3b3fa2a2"
     },
     {
       "source": "https://pbs.twimg.com/media/HG6uWiDboAAXOtk?format=webp&name=large",

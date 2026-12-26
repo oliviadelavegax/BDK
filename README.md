@@ -6,7 +6,7 @@ Ready-to-host update for [oliviadelavegax/BDK](https://github.com/oliviadelavega
 
 The homepage retains the original dark lunar background, IBM Plex Mono fonts, column width, numbered lists, navigation and footer. Writing is separated into:
 
-- **Personal thoughts:** both X articles, “The Vector Theory of Organizations” and “Robotics Needs a New Kind of Neural Network,” with their original source links and microagi credits retained. The expandable “In progress” list contains one upcoming essay, “abundance 2029,” labelled “Coming soon.” Previous essay and short-note placeholder URLs remain available but are no longer listed.
+- **Personal thoughts:** the X article “The Vector Theory of Organizations,” with its original source link and microagi credits retained. The expandable “In progress” list contains one upcoming essay, “abundance 2029,” labelled “Coming soon.” Previous essay and short-note placeholder URLs remain available but are no longer listed.
 - **microagi:** the six requested company posts, ordered by original publication date.
 
 All eight posts have their full original article text, source links, publication dates, original credits, reading estimates and article metadata. Long articles include a collapsible contents list. Original article body wording is preserved, including source typos; duplicate titles/bylines are moved into the page heading where appropriate. The microSLAM article includes its October 2 benchmark correction.
@@ -21,7 +21,7 @@ The package includes 41 downloaded source assets: covers, photos, diagrams, a lo
 - Homepage intro: “CEO of microagi” and “Writing on intelligence, robotics, society, and human purpose”.
 - microagi description: “Research and announcements from microagi (republished here)”.
 - Source notes contain only “Originally published on” and the original publication link.
-- Both X articles sit under Personal thoughts.
+- The X article sits under Personal thoughts.
 - “abundance 2029” is the only essay in progress; the Short notes section is removed.
 - About is removed from navigation and its old URL redirects home.
 - The background includes the tiny Millennium Falcon.
